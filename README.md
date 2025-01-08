@@ -1,6 +1,9 @@
-# Proyek UKK Kantin Moklet
-by nurjavier8789
+# Proyek UKK Kantin Sekolah
 
-Ini adalah projek UKK SMK Telkom Malang dengan judul tugas "Membuat Aplikasi Kantin Sekolah"
+**Yukan! (Yuk Kantin!)**\
+by Nur Javier Prasetyo (nurjavier8789)
+
+---------------------------------------
+Ini adalah projek UKK saya dengan judul tugas "Membuat Aplikasi Kantin Sekolah"
 
 Bentuk aplikasi jadi akan dipublikasikan ketika aplikasi siap untuk diuji coba
