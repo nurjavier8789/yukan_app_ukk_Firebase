@@ -1,0 +1,62 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_mode:
+        description: 'Pilih mode build APK'
+        required: true
+        default: 'debug'
+        type: choice
+        options:
+          - debug
+          - release
+          - both
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Debug APK (arm64-v8a)
+        if: inputs.build_mode == 'debug' || inputs.build_mode == 'both'
+        run: |
+          flutter build apk --debug --target-platform android-arm64
+          mv build/app/outputs/flutter-apk/app-debug.apk build/app/outputs/flutter-apk/yukan_app-debug-arm64.apk
+
+      - name: Build Release APK (arm64-v8a)
+        if: inputs.build_mode == 'release' || inputs.build_mode == 'both'
+        run: |
+          flutter build apk --release --target-platform android-arm64
+          mv build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/yukan_app-release-arm64.apk
+
+      - name: Publish Pre-Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "build-${{ github.run_number }}" \
+            build/app/outputs/flutter-apk/yukan_app-*-arm64.apk \
+            --title "Build #${{ github.run_number }} (${{ github.sha }})" \
+            --notes "Manual build (\`${{ inputs.build_mode }}\`) from branch \`${{ github.ref_name }}\`." \
+            --prerelease

@@ -1,19 +1,46 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'misc/fonts.dart';
 
 void main() {
-  runApp(const mainApp());
+  runApp(const Bridge());
 }
 
-class mainApp extends StatelessWidget {
-  const mainApp({super.key});
+class Bridge extends StatelessWidget {
+  const Bridge({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: Scaffold(
-        body: Container(),
-      ),
+      home: MainApp(),
     );
   }
 }
 
+class MainApp extends StatefulWidget {
+  const MainApp({super.key});
+
+  @override
+  State<MainApp> createState() => _MainAppState();
+}
+
+class _MainAppState extends State<MainApp> {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: "Yukan!",
+      home: Scaffold(
+        body: Align(
+          alignment: Alignment.center,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text("Yukan!", style: Fonts().googleSansBold(Colors.black, 32),),
+              Text("Yuk Kantin!", style: Fonts().googleSansRegular(Colors.black, 24),),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
