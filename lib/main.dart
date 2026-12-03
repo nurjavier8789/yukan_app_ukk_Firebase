@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'misc/fonts.dart';
+import 'landing_page.dart';
 
 void main() {
   runApp(const Bridge());
@@ -25,6 +26,13 @@ class MainApp extends StatefulWidget {
 }
 
 class _MainAppState extends State<MainApp> {
+
+  @override
+  void initState() {
+    Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (context) => LandingPage()), (route) => false);
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
