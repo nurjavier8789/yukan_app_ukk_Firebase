@@ -29,7 +29,10 @@ class _MainAppState extends State<MainApp> {
 
   @override
   void initState() {
-    Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (context) => LandingPage()), (route) => false);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (context) => LandingPage()), (route) => false);
+    });
     super.initState();
   }
 
@@ -37,7 +40,7 @@ class _MainAppState extends State<MainApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: "Yukan!",
-      home: Scaffold(
+        home: Scaffold(
         body: Align(
           alignment: Alignment.center,
           child: Column(

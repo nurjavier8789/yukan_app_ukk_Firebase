@@ -23,7 +23,7 @@ class _LandingPageState extends State<LandingPage> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text("Selamat datang di Ngantin!", style: Fonts().googleSansBold(Colors.white, 40), textAlign: TextAlign.center),
+              Text("Selamat datang di Yukan!", style: Fonts().googleSansBold(Colors.white, 40), textAlign: TextAlign.center),
               Text("Silahkan masuk atau daftar jika tidak punya akun!", style: Fonts().googleSansBold(Colors.white, 24), textAlign: TextAlign.center),
               SizedBox(height: 24),
               Container(
