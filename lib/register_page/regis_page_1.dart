@@ -97,41 +97,33 @@ class _RegisterPageState extends State<RegisterPage> {
                           Text("Pilih Role", style: Fonts().googleSansBold(Colors.black, 18)),
                           SizedBox(height: 16),
 
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: [
-                              SizedBox(
-                                width: 150,
-                                child: ListTile(
-                                  leading: Radio<String>(
-                                    value: "siswa",
-                                    groupValue: role,
-                                    onChanged: (value) {
-                                      setState(() {
-                                        role = value!;
-                                      });
-                                    },
+                          RadioGroup(
+                            groupValue: role,
+                            onChanged: (value) {
+                              setState(() {
+                                role = value!;
+                              });
+                            },
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              children: [
+                                SizedBox(
+                                  width: 150,
+                                  child: ListTile(
+                                    leading: Radio<String>(value: "siswa"),
+                                    title: Text("Siswa", style: Fonts().googleSansRegular(Colors.black, 16)),
                                   ),
-                                  title: Text("Siswa", style: Fonts().googleSansRegular(Colors.black, 16)),
                                 ),
-                              ),
 
-                              SizedBox(
-                                width: 190,
-                                child: ListTile(
-                                  leading: Radio<String>(
-                                    value: "admin_stan",
-                                    groupValue: role,
-                                    onChanged: (value) {
-                                      setState(() {
-                                        role = value!;
-                                      });
-                                    },
+                                SizedBox(
+                                  width: 190,
+                                  child: ListTile(
+                                    leading: Radio<String>(value: "admin_stan"),
+                                    title: Text("Pemilik Stan", style: Fonts().googleSansRegular(Colors.black, 16)),
                                   ),
-                                  title: Text("Pemilik Stan", style: Fonts().googleSansRegular(Colors.black, 16)),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
 
                           Column(
